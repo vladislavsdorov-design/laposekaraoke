@@ -448,11 +448,18 @@ import { CSS } from "@dnd-kit/utilities";
 
 export default function AdminDj() {
   return (
-    <AuthGate cookieName="lapose_admin" password="posJSadmin" title="Panel DJ">
+    <AuthGate title="Panel DJ">
       <AdminInner />
     </AuthGate>
   );
 }
+// export default function AdminDj() {
+//   return (
+//     <AuthGate cookieName="lapose_admin" password="posJSadmin" title="Panel DJ">
+//       <AdminInner />
+//     </AuthGate>
+//   );
+// }
 
 // ===== KOMPONENT DLA ELEMENTU LISTY Z DRAG & DROP =====
 function SortableQueueItem({
