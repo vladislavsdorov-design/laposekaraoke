@@ -9,13 +9,20 @@ import {
   subscribeQueue,
 } from '../lib/queue'
 
-export default function Announcer() {
+export default function AdminDj() {
   return (
-    <AuthGate cookieName="lapose_dwa" password="posJSdwa" title="Zapowiedzi">
-      <AnnouncerInner />
+    <AuthGate title="Zapowiedzi">
+      <AdminInner />
     </AuthGate>
-  )
+  );
 }
+// export default function Announcer() {
+//   return (
+//     <AuthGate cookieName="lapose_dwa" password="posJSdwa" title="Zapowiedzi">
+//       <AnnouncerInner />
+//     </AuthGate>
+//   )
+// }
 
 function AnnouncerInner() {
   const [queueMap, setQueueMap] = useState({})
