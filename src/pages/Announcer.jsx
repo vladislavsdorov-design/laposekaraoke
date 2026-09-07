@@ -9,12 +9,12 @@ import {
   subscribeQueue,
 } from '../lib/queue'
 
-export default function AdminDj() {
+export default function Announcer() {
   return (
     <AuthGate title="Zapowiedzi">
-      <AdminInner />
+      <AnnouncerInner />
     </AuthGate>
-  );
+  )
 }
 // export default function Announcer() {
 //   return (
