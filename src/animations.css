@@ -1,0 +1,1023 @@
+/* =====================================================================
+   Paleta: neutralne odcienie grafitu + jeden spokojny akcent (zielen
+   = "teraz" / sukces). Animacje krotkie i subtelne.
+   ===================================================================== */
+:root {
+  --accent: #5fbf8a;
+  --accent-soft: rgba(95, 191, 138, 0.14);
+  --accent-line: rgba(95, 191, 138, 0.4);
+  --warn: #d6b16a;
+  --danger-c: #d9776f;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* --- tlo: delikatna, wolno przesuwajaca sie poswiata --- */
+.fxBg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fxBlob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.fxBlob1 {
+  width: 520px;
+  height: 520px;
+  left: -160px;
+  top: -140px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.07),
+    transparent 70%
+  );
+  animation: blobFloat1 30s ease-in-out infinite;
+}
+
+.fxBlob2 {
+  width: 560px;
+  height: 560px;
+  right: -200px;
+  top: 25%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.05),
+    transparent 70%
+  );
+  animation: blobFloat2 36s ease-in-out infinite;
+}
+
+@keyframes blobFloat1 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(80px, 60px);
+  }
+}
+@keyframes blobFloat2 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-90px, -40px);
+  }
+}
+
+/* --- naglowek --- */
+.topbar.heroIn {
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  animation: fadeDown 0.6s var(--ease) backwards;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobilelogo {
+  display: block;
+}
+
+.heroSide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.heroTagline {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* minimalistyczny equalizer */
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+
+.eq span {
+  width: 3px;
+  height: 100%;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.55);
+  transform-origin: bottom;
+  animation: eqBounce 1.4s ease-in-out infinite;
+}
+
+@keyframes eqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  30% {
+    transform: scaleY(0.9);
+  }
+  60% {
+    transform: scaleY(0.5);
+  }
+}
+
+@media (max-width: 520px) {
+  .heroTagline {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+  .mobilelogo {
+    height: 110px;
+  }
+}
+
+/* --- wejscie kart --- */
+.reveal {
+  animation: revealUp 0.55s var(--ease) backwards;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  position: relative;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.cardConfirm {
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 1px var(--accent-soft), var(--shadow);
+}
+
+.cardTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.liveDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+  animation: livePulse 2.4s ease-out infinite;
+}
+
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(95, 191, 138, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(95, 191, 138, 0);
+  }
+}
+
+.countPill {
+  min-width: 28px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --- wiersze kolejki --- */
+.queueRow.queueRowEnter {
+  animation: rowIn 0.4s var(--ease) backwards;
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.queueRowMe {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* --- status uczestnika --- */
+.statusSwap {
+  animation: revealUp 0.4s var(--ease);
+}
+
+.popIn {
+  display: inline-block;
+  animation: popIn 0.4s var(--ease);
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.nowGlow {
+  color: var(--accent);
+  animation: softBlink 2s ease-in-out infinite;
+}
+
+@keyframes softBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* --- przycisk glowny --- */
+.btnShine {
+  background: #f2f2f2;
+  color: #111;
+  border-color: #f2f2f2;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btnShine:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.btnShine:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.input {
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+/* --- ograniczenie ruchu (ustawienia systemu) --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =====================================================================
+   PANEL DJ
+   ===================================================================== */
+.adminSide {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
+.adminHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.adminHeader .cardTitle {
+  margin-bottom: 0;
+}
+
+.connPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.connDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.connOk {
+  color: var(--accent);
+}
+.connWarn {
+  color: var(--warn);
+}
+.connOff {
+  color: var(--danger-c);
+}
+
+.btnPrimary {
+  background: #f2f2f2;
+  border-color: #f2f2f2;
+  color: #111;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.btnBig {
+  width: 100%;
+  padding: 15px;
+  font-size: 15px;
+}
+
+.btnDanger {
+  border-color: rgba(217, 119, 111, 0.4);
+  background: transparent;
+  color: var(--danger-c);
+}
+
+.btnDanger:hover:not(:disabled) {
+  background: rgba(217, 119, 111, 0.1);
+}
+
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btnRow > .btn {
+  flex: 1 1 auto;
+}
+
+.kbd {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 17px;
+  opacity: 0.55;
+}
+
+.stagePanelLive {
+  border-color: var(--accent-line);
+}
+
+.stageName {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  word-break: break-word;
+  animation: revealUp 0.35s var(--ease);
+}
+
+.stageNameSm {
+  font-size: 19px;
+}
+
+.stageTrack {
+  color: var(--muted);
+  word-break: break-word;
+}
+
+.nextPreview {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nextPreviewLabel {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+}
+
+.selectedPanel {
+  animation: revealUp 0.3s var(--ease) backwards;
+}
+
+.moveButtons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.moveButtons .btn {
+  font-size: 16px;
+  padding: 8px;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.rowTail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rowQuickBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 11px;
+  opacity: 0.45;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.queueRow:hover .rowQuickBtn,
+.queueRowSelected .rowQuickBtn {
+  opacity: 1;
+}
+
+.rowQuickBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+.rowQuickBtn:disabled {
+  cursor: not-allowed;
+}
+
+.tagDj {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  vertical-align: middle;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.statusTag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.statusTag-done,
+.statusTag-now {
+  color: var(--accent);
+}
+.statusTag-no_track {
+  color: var(--danger-c);
+}
+.statusTag-skipped {
+  color: var(--warn);
+}
+
+button.queueRow {
+  cursor: pointer;
+  font: inherit;
+}
+
+.copyList {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.copyRowNow {
+  border-color: var(--accent-line) !important;
+}
+
+.dangerZone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.toastError {
+  border-color: rgba(217, 119, 111, 0.5);
+}
+
+/* =====================================================================
+   STRONA GLOWNA — HERO, EKIPA, SCENA
+   ===================================================================== */
+.card {
+  border-color: rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.02)
+  );
+  padding: 20px;
+}
+
+.cardTitle {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  margin-bottom: 14px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 22px;
+  padding: 32px 28px 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: radial-gradient(
+      600px 260px at 0% 0%,
+      rgba(255, 255, 255, 0.07),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.04),
+      rgba(255, 255, 255, 0.01)
+    );
+  backdrop-filter: blur(24px);
+  box-shadow: var(--shadow);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+}
+
+@media (min-width: 860px) {
+  .hero.heroHasCrew {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+  }
+  .stageStrip {
+    grid-column: 1 / -1;
+  }
+}
+
+.heroIntro {
+  display: grid;
+  gap: 12px;
+}
+
+.heroBadge {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--text);
+  font-family: "Montserrat", sans-serif;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: "Bebas Neue", "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 72px);
+  line-height: 0.95;
+  letter-spacing: 1px;
+  color: #f4f4f4;
+}
+
+.heroTitle span {
+  display: block;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.heroLead {
+  margin: 0;
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* --- ekipa --- */
+.crew {
+  display: grid;
+  gap: 10px;
+}
+
+.crewCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(0, 0, 0, 0.28);
+  transition: border-color 0.25s ease, transform 0.25s var(--ease);
+  animation: revealUp 0.6s var(--ease) backwards;
+}
+
+.crewCard:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.crewCard:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.crewIcon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f0f0f0;
+}
+
+.crewText {
+  min-width: 0;
+}
+
+.crewRole {
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: "Montserrat", sans-serif;
+}
+
+.crewName {
+  font-family: "Bebas Neue", "Montserrat", sans-serif;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: 0.8px;
+  color: #f4f4f4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: fadeIn 0.5s ease;
+}
+
+/* --- pasek sceny --- */
+.stageStrip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stageNow {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.stageLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: "Montserrat", sans-serif;
+}
+
+.stageLed {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.stageLedOn {
+  background: var(--accent);
+  animation: livePulse 2s ease-out infinite;
+}
+
+.stageNowBody {
+  min-width: 0;
+  animation: revealUp 0.45s var(--ease);
+}
+
+.stageNowName {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f4f4f4;
+  font-family: "Montserrat", sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stageNowEmpty {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.stageNowTrack {
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stageStats {
+  display: flex;
+  gap: 22px;
+}
+
+.stageStat {
+  text-align: right;
+}
+
+.stageStatValue {
+  font-family: "Bebas Neue", "Montserrat", sans-serif;
+  font-size: 38px;
+  line-height: 1;
+  color: #f4f4f4;
+  animation: popIn 0.4s var(--ease);
+}
+
+.stageStatLabel {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* --- kolejka na glownej --- */
+.queueMini .queueRow {
+  border-color: rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.queueMini .queueNum {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+}
+
+.queueMini .queueRowNow .queueNum {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.statusBig {
+  font-family: "Bebas Neue", "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 64px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: 24px 18px 18px;
+    border-radius: 20px;
+    gap: 18px;
+  }
+  .heroLead {
+    font-size: 14px;
+  }
+  .crew {
+    grid-template-columns: 1fr 1fr;
+  }
+  .crewCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+  }
+  .crewIcon {
+    width: 38px;
+    height: 38px;
+  }
+  .crewName {
+    font-size: 24px;
+  }
+  .stageStrip {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .stageStats {
+    justify-content: flex-start;
+  }
+  .stageStat {
+    text-align: left;
+  }
+  .card {
+    padding: 16px;
+  }
+}
+
+/* =====================================================================
+   NAGLOWEK WYSRODKOWANY + INSTAGRAM
+   ===================================================================== */
+.topbar.topbarCenter {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: none;
+}
+
+.topbarCenter .brand {
+  justify-items: center;
+}
+
+.brandLine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.brandRule {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22));
+}
+
+.brandRule:last-child {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), transparent);
+}
+
+.brandLine .heroTagline {
+  font-size: 12px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.brandLine .eq {
+  height: 14px;
+}
+.brandLine .eq span {
+  width: 2px;
+}
+.eqMirror {
+  flex-direction: row-reverse;
+}
+
+.crewCard {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+}
+
+.crewCardLink {
+  cursor: pointer;
+}
+
+.crewCardLink:hover,
+.crewCardLink:focus-visible {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  outline: none;
+}
+
+.crewIg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: "Montserrat", sans-serif;
+  transition: color 0.2s ease;
+}
+
+.crewCardLink:hover .crewIg {
+  color: var(--text);
+}
+
+.crewArrow {
+  margin-left: auto;
+  align-self: flex-start;
+  font-size: 15px;
+  color: var(--muted);
+  transition: transform 0.25s var(--ease), color 0.2s ease;
+}
+
+.crewCardLink:hover .crewArrow {
+  color: var(--text);
+  transform: translate(2px, -2px);
+}
+
+.crewEditGroup {
+  display: grid;
+  gap: 8px;
+}
+
+.inputInvalid {
+  border-color: rgba(217, 119, 111, 0.6);
+}
+
+.hintError {
+  color: var(--danger-c);
+}
+
+@media (max-width: 520px) {
+  .brandLine {
+    gap: 8px;
+  }
+  .brandLine .heroTagline {
+    font-size: 10px;
+    letter-spacing: 2.2px;
+  }
+  .crewArrow {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+  }
+  .crewIg {
+    font-size: 11px;
+    word-break: break-all;
+  }
+}

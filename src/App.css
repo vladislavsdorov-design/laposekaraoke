@@ -26,11 +26,12 @@
 .mobileBgOverlay {
   pointer-events: none;
 }
-
+.mobilelogo {
+  height: 100px;
+}
 .topbar {
   display: flex;
-  align-items: center;
-  justify-content: center;
+
   gap: 12px;
   border-bottom: solid 1px var(--border);
   /* border: 1px solid var(--border); */
@@ -217,13 +218,13 @@
 }
 
 .inputGreen {
-  border-color: rgba(72, 255, 160, 0.75);
-  box-shadow: 0 0 0 2px rgba(72, 255, 160, 0.18);
+  border-color: rgba(95, 191, 138, 0.75);
+  box-shadow: 0 0 0 2px rgba(95, 191, 138, 0.18);
 }
 
 .inputGreen:focus {
-  border-color: rgba(72, 255, 160, 0.9);
-  box-shadow: 0 0 0 3px rgba(72, 255, 160, 0.22);
+  border-color: rgba(95, 191, 138, 0.9);
+  box-shadow: 0 0 0 3px rgba(95, 191, 138, 0.22);
 }
 
 .btn {
@@ -303,8 +304,8 @@
 }
 
 .noticeWarn {
-  border-color: rgba(72, 255, 160, 0.45);
-  background: rgba(72, 255, 160, 0.06);
+  border-color: rgba(95, 191, 138, 0.45);
+  background: rgba(95, 191, 138, 0.06);
 }
 
 .noticeTitle {
@@ -454,9 +455,9 @@ button.queueRow {
 }
 
 .copyBtnActive {
-  border-color: rgba(72, 255, 160, 0.75);
-  box-shadow: 0 0 0 2px rgba(72, 255, 160, 0.14);
-  background: rgba(72, 255, 160, 0.08);
+  border-color: rgba(95, 191, 138, 0.75);
+  box-shadow: 0 0 0 2px rgba(95, 191, 138, 0.14);
+  background: rgba(95, 191, 138, 0.08);
 }
 
 .copyBtnActive:active {
@@ -502,7 +503,7 @@ button.queueRow {
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 160ms ease, transform 160ms ease;
-  border: 1px solid rgba(72, 255, 160, 0.45);
+  border: 1px solid rgba(95, 191, 138, 0.45);
   background: rgba(10, 10, 12, 0.92);
   color: var(--text);
   border-radius: 12px;
@@ -568,8 +569,8 @@ button.queueRow {
 }
 
 .queueRowNow {
-  border-color: rgba(72, 255, 160, 0.6);
-  box-shadow: 0 0 0 1px rgba(72, 255, 160, 0.25);
+  border-color: rgba(95, 191, 138, 0.6);
+  box-shadow: 0 0 0 1px rgba(95, 191, 138, 0.25);
 }
 
 .queueRowMe {
@@ -603,8 +604,8 @@ button.queueRow {
 }
 
 .nowCard {
-  border: 1px solid rgba(72, 255, 160, 0.6);
-  background: rgba(72, 255, 160, 0.1);
+  border: 1px solid rgba(95, 191, 138, 0.6);
+  background: rgba(95, 191, 138, 0.1);
   border-radius: 16px;
   padding: 14px;
 }
@@ -613,7 +614,7 @@ button.queueRow {
   font-size: 12px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: rgba(72, 255, 160, 0.95);
+  color: rgba(95, 191, 138, 0.95);
   margin-bottom: 6px;
 }
 
@@ -842,7 +843,7 @@ button.queueRow {
 }
 
 .pickerItemActive {
-  background: rgba(72, 255, 160, 0.08);
+  background: rgba(95, 191, 138, 0.08);
 }
 
 .chipRow {
@@ -873,8 +874,8 @@ button.queueRow {
 }
 
 .pickedBox {
-  border: 1px solid rgba(72, 255, 160, 0.45);
-  background: rgba(72, 255, 160, 0.06);
+  border: 1px solid rgba(95, 191, 138, 0.45);
+  background: rgba(95, 191, 138, 0.06);
   border-radius: 14px;
   padding: 10px 10px;
   display: grid;
@@ -887,10 +888,10 @@ button.queueRow {
 
 @keyframes pickedFlash {
   0% {
-    box-shadow: 0 0 0 0 rgba(72, 255, 160, 0.35);
+    box-shadow: 0 0 0 0 rgba(95, 191, 138, 0.35);
   }
   100% {
-    box-shadow: 0 0 0 10px rgba(72, 255, 160, 0);
+    box-shadow: 0 0 0 10px rgba(95, 191, 138, 0);
   }
 }
 
@@ -898,7 +899,7 @@ button.queueRow {
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: rgba(72, 255, 160, 0.95);
+  color: rgba(95, 191, 138, 0.95);
 }
 
 .pickedMain {
@@ -1054,8 +1055,8 @@ button.queueRow {
 }
 
 .songItemActive {
-  border-color: rgba(72, 255, 160, 0.6);
-  box-shadow: 0 0 0 1px rgba(72, 255, 160, 0.25);
+  border-color: rgba(95, 191, 138, 0.6);
+  box-shadow: 0 0 0 1px rgba(95, 191, 138, 0.25);
 }
 
 .songMain {
@@ -1167,8 +1168,8 @@ button.queueRow {
 
 .positionSelect:focus {
   outline: none;
-  border-color: rgba(72, 255, 160, 0.4);
-  box-shadow: 0 0 0 3px rgba(72, 255, 160, 0.08);
+  border-color: rgba(95, 191, 138, 0.4);
+  box-shadow: 0 0 0 3px rgba(95, 191, 138, 0.08);
 }
 
 .positionSelect:disabled {
@@ -1218,15 +1219,15 @@ button.queueRow {
 
 /* Stan "Teraz" - nie można przeciągać */
 .queueRowNow {
-  border-color: rgba(72, 255, 160, 0.5) !important;
-  box-shadow: 0 0 0 1px rgba(72, 255, 160, 0.2);
-  background: rgba(72, 255, 160, 0.06);
+  border-color: rgba(95, 191, 138, 0.5) !important;
+  box-shadow: 0 0 0 1px rgba(95, 191, 138, 0.2);
+  background: rgba(95, 191, 138, 0.06);
   cursor: default !important;
 }
 
 .queueRowNow:hover {
   transform: none !important;
-  background: rgba(72, 255, 160, 0.08) !important;
+  background: rgba(95, 191, 138, 0.08) !important;
 }
 
 /* Stan wybrany */
@@ -1241,16 +1242,16 @@ button.queueRow {
   opacity: 0.3 !important;
   transform: scale(0.95) !important;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
-  border-color: rgba(72, 255, 160, 0.4) !important;
-  background: rgba(72, 255, 160, 0.05) !important;
+  border-color: rgba(95, 191, 138, 0.4) !important;
+  background: rgba(95, 191, 138, 0.05) !important;
   z-index: 999;
   cursor: grabbing;
 }
 
 /* Efekt gdy element jest nad celem (drop target) */
 .queueRow.dragOver {
-  border-top: 3px solid rgba(72, 255, 160, 0.8);
-  background: rgba(72, 255, 160, 0.06);
+  border-top: 3px solid rgba(95, 191, 138, 0.8);
+  background: rgba(95, 191, 138, 0.06);
   transform: translateX(0);
 }
 
@@ -1264,7 +1265,7 @@ button.queueRow {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(72, 255, 160, 0.8),
+    rgba(95, 191, 138, 0.8),
     transparent
   );
   border-radius: 2px;
@@ -1316,20 +1317,20 @@ button.queueRow {
 .nowBadge {
   background: linear-gradient(
     135deg,
-    rgba(72, 255, 160, 0.25),
-    rgba(72, 255, 160, 0.1)
+    rgba(95, 191, 138, 0.25),
+    rgba(95, 191, 138, 0.1)
   );
-  color: rgba(72, 255, 160, 0.95);
+  color: rgba(95, 191, 138, 0.95);
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border: 1px solid rgba(72, 255, 160, 0.3);
+  border: 1px solid rgba(95, 191, 138, 0.3);
   white-space: nowrap;
   animation: pulseBadge 2s ease-in-out infinite;
-  box-shadow: 0 0 20px rgba(72, 255, 160, 0.1);
+  box-shadow: 0 0 20px rgba(95, 191, 138, 0.1);
 }
 
 @keyframes pulseBadge {
@@ -1355,7 +1356,7 @@ button.queueRow {
 }
 
 .queueRowNow .queueNum {
-  color: rgba(72, 255, 160, 0.8);
+  color: rgba(95, 191, 138, 0.8);
 }
 
 /* ===== GŁÓWNA ZAWARTOŚĆ ===== */
@@ -1371,7 +1372,7 @@ button.queueRow {
 }
 
 .queueRowNow .queueName {
-  color: rgba(72, 255, 160, 0.9);
+  color: rgba(95, 191, 138, 0.9);
 }
 
 .queueTrack {
@@ -1443,10 +1444,10 @@ button.queueRow {
 }
 
 .copyBtnActive {
-  border-color: rgba(72, 255, 160, 0.5);
-  box-shadow: 0 0 0 2px rgba(72, 255, 160, 0.12);
-  background: rgba(72, 255, 160, 0.08);
-  color: rgba(72, 255, 160, 0.9);
+  border-color: rgba(95, 191, 138, 0.5);
+  box-shadow: 0 0 0 2px rgba(95, 191, 138, 0.12);
+  background: rgba(95, 191, 138, 0.08);
+  color: rgba(95, 191, 138, 0.9);
 }
 
 /* ===== TOAST ===== */
@@ -1459,7 +1460,7 @@ button.queueRow {
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 160ms ease, transform 160ms ease;
-  border: 1px solid rgba(72, 255, 160, 0.3);
+  border: 1px solid rgba(95, 191, 138, 0.3);
   background: rgba(10, 10, 12, 0.95);
   color: var(--text);
   border-radius: 12px;

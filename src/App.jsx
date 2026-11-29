@@ -1,4 +1,5 @@
 import './App.css'
+import './animations.css'
 import { Route, Routes } from 'react-router-dom'
 import AdminDj from './pages/AdminDj'
 import Announcer from './pages/Announcer'

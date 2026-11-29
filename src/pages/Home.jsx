@@ -3,11 +3,10 @@ import {
   cancelEntry,
   createQueueEntry,
   formatTrackLine,
-  getSortedQueue,
+  instagramUrl,
   subscribeEntry,
-  subscribeNowId,
-  subscribeQueue,
 } from "../lib/queue";
+import { useEventInfo, useQueue } from "../lib/useQueue";
 import {
   getOrCreateLocalId,
   readLocal,
@@ -47,6 +46,75 @@ function normalizeSong(raw) {
   };
 }
 
+const MINUTES_PER_SONG = 4;
+
+function HeadphonesIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+    </svg>
+  );
+}
+
+function MicIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="9" y="2" width="6" height="12" rx="3" />
+      <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+      <path d="M12 18v4M8 22h8" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+function CrewCard({ role, name, instagram, icon }) {
+  const url = instagramUrl(instagram);
+  const body = (
+    <>
+      <div className="crewIcon">{icon}</div>
+      <div className="crewText">
+        <div className="crewRole">{role}</div>
+        <div className="crewName" key={name}>
+          {name}
+        </div>
+        {url ? (
+          <div className="crewIg">
+            <InstagramIcon /> @{instagram}
+          </div>
+        ) : null}
+      </div>
+      {url ? (
+        <span className="crewArrow" aria-hidden="true">
+          ↗
+        </span>
+      ) : null}
+    </>
+  );
+  return url ? (
+    <a
+      className="crewCard crewCardLink"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${name} na Instagramie`}
+    >
+      {body}
+    </a>
+  ) : (
+    <div className="crewCard">{body}</div>
+  );
+}
+
 function songLabel(song) {
   if (!song) return "";
   const style = song.styles?.[0] || "";
@@ -57,8 +125,15 @@ function songLabel(song) {
 }
 
 export default function Home() {
-  const [queueMap, setQueueMap] = useState({});
-  const [nowId, setNowId] = useState(null);
+  const {
+    active: order,
+    pending: pendingList,
+    nowId,
+    nowEntry,
+    loading: queueLoading,
+    error: queueError,
+  } = useQueue();
+  const { djName, hostName, djInstagram, hostInstagram } = useEventInfo();
   const [activeId, setActiveId] = useState(() => readLocal(LOCAL_ACTIVE_ID));
   const [activeEntry, setActiveEntry] = useState(null);
   const [name, setName] = useState("");
@@ -123,16 +198,18 @@ export default function Home() {
   const [stylePickerVisible, setStylePickerVisible] = useState(60);
   const [yearPickerVisible, setYearPickerVisible] = useState(80);
   const [pickedFlash, setPickedFlash] = useState(false);
+  const [activeLoaded, setActiveLoaded] = useState(false);
+  const [celebrate, setCelebrate] = useState(false);
 
   useEffect(() => {
     getOrCreateLocalId(LOCAL_CLIENT_ID);
   }, []);
 
-  useEffect(() => subscribeQueue(setQueueMap), []);
-  useEffect(() => subscribeNowId(setNowId), []);
-
   useEffect(() => {
-    const unsub = subscribeEntry(activeId, setActiveEntry);
+    const unsub = subscribeEntry(activeId, (entry) => {
+      setActiveEntry(entry);
+      setActiveLoaded(true);
+    });
     return () => unsub();
   }, [activeId]);
 
@@ -313,10 +390,6 @@ export default function Home() {
     return () => clearTimeout(t);
   }, [trackQueryInput]);
 
-  const order = useMemo(
-    () => getSortedQueue(queueMap, ["pending", "now"]),
-    [queueMap]
-  );
   const position = useMemo(() => {
     if (!activeId) return null;
     const idx = order.findIndex((x) => x.id === activeId);
@@ -606,7 +679,7 @@ export default function Home() {
 
   const canShowForm =
     !activeId ||
-    !activeEntry ||
+    (activeLoaded && !activeEntry) ||
     ["done", "no_track", "cancelled", "skipped"].includes(effectiveStatus);
 
   async function submit() {
@@ -644,7 +717,10 @@ export default function Home() {
         trackLanguage: songFromChoice?.language || null,
       });
       writeLocal(LOCAL_ACTIVE_ID, newId);
+      setActiveLoaded(false);
       setActiveId(newId);
+      setCelebrate(true);
+      setTimeout(() => setCelebrate(false), 1600);
       setName("");
       setTrack("");
       setFieldError(null);
@@ -662,6 +738,7 @@ export default function Home() {
     removeLocal(LOCAL_ACTIVE_ID);
     setActiveId(null);
     setActiveEntry(null);
+    setActiveLoaded(false);
     setError("");
   }
 
@@ -693,17 +770,121 @@ export default function Home() {
         />
         <div className="mobileBgOverlay" />
       </div>
-      <div className="topbar">
+      <div className="fxBg" aria-hidden="true">
+        <span className="fxBlob fxBlob1" />
+        <span className="fxBlob fxBlob2" />
+      </div>
+      <div className="topbar heroIn topbarCenter">
         <div className="brand">
           <div className="brandMark">
-            <img className="logostl" src="/logo.png" alt="logo" />
+            {/* <img className="logostl" src="/logo.png" alt="logo" /> */}
+            <video
+              className="mobilelogo"
+              src="/posee.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+            />
           </div>
           {/* <div className="brandSub">Kolejka karaoke</div> */}
         </div>
+        <div className="brandLine">
+          <span className="brandRule" />
+          <div className="eq" aria-hidden="true">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <span key={i} style={{ animationDelay: `${i * -0.21}s` }} />
+            ))}
+          </div>
+          <div className="heroTagline">Karaoke night</div>
+          <div className="eq eqMirror" aria-hidden="true">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <span key={i} style={{ animationDelay: `${i * -0.21}s` }} />
+            ))}
+          </div>
+          <span className="brandRule" />
+        </div>
       </div>
 
+      <section
+        className={`hero reveal ${djName || hostName ? "heroHasCrew" : ""}`}
+        style={{ animationDelay: "60ms" }}
+      >
+        <div className="heroIntro">
+          <div className="heroBadge">
+            <span className="liveDot" /> Na zywo
+          </div>
+          <h1 className="heroTitle">
+            Twoj glos. <span>Nasza scena.</span>
+          </h1>
+          <p className="heroLead">
+            Zapisz sie, wybierz utwor z bazy i obserwuj kolejke na zywo —
+            zawolamy Cie, gdy nadejdzie Twoja kolej.
+          </p>
+        </div>
+
+        {djName || hostName ? (
+          <div className="crew">
+            {djName ? (
+              <CrewCard
+                role="Za konsoleta"
+                name={djName}
+                instagram={djInstagram}
+                icon={<HeadphonesIcon />}
+              />
+            ) : null}
+            {hostName ? (
+              <CrewCard
+                role="Prowadzi"
+                name={hostName}
+                instagram={hostInstagram}
+                icon={<MicIcon />}
+              />
+            ) : null}
+          </div>
+        ) : null}
+
+        <div className="stageStrip">
+          <div className="stageNow">
+            <div className="stageLabel">
+              <span className={`stageLed ${nowEntry ? "stageLedOn" : ""}`} />
+              Teraz na scenie
+            </div>
+            {nowEntry ? (
+              <div className="stageNowBody" key={nowEntry.id}>
+                <div className="stageNowName">{nowEntry.name}</div>
+                <div className="stageNowTrack">{formatTrackLine(nowEntry)}</div>
+              </div>
+            ) : (
+              <div className="stageNowBody">
+                <div className="stageNowName stageNowEmpty">Scena czeka</div>
+                <div className="stageNowTrack">Badz pierwsza osoba, ktora zaspiewa!</div>
+              </div>
+            )}
+          </div>
+          <div className="stageStats">
+            <div className="stageStat">
+              <div className="stageStatValue" key={pendingList.length}>
+                {pendingList.length}
+              </div>
+              <div className="stageStatLabel">w kolejce</div>
+            </div>
+            <div className="stageStat">
+              <div className="stageStatValue">
+                ~{pendingList.length * MINUTES_PER_SONG}
+              </div>
+              <div className="stageStatLabel">min czekania</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div className="grid">
-        <div className="card">
+        <div
+          className={`card reveal ${celebrate ? "cardConfirm" : ""}`}
+          style={{ animationDelay: "160ms" }}
+        >
           <div className="cardTitle">Zapis na karaoke</div>
 
           {canShowForm ? (
@@ -1219,7 +1400,7 @@ export default function Home() {
               {error ? <div className="error">{error}</div> : null}
 
               <button
-                className="btn"
+                className="btn btnShine"
                 type="button"
                 onClick={submit}
                 disabled={loading}
@@ -1228,11 +1409,18 @@ export default function Home() {
               </button>
             </div>
           ) : (
-            <div className="status">
+            <div className="status statusSwap" key={effectiveStatus || "loading"}>
+              {!effectiveStatus ? (
+                <div className="skeletonList">
+                  {Array.from({ length: 3 }).map((_, i) => (
+                    <div key={i} className="skeletonRow" />
+                  ))}
+                </div>
+              ) : null}
               {effectiveStatus === "pending" ? (
                 <>
                   <div className="statusTitle">Jestes w kolejce</div>
-                  <div className="statusBig">
+                  <div className="statusBig popIn" key={position || 0}>
                     {position ? `№${position}` : "—"}
                   </div>
                   <div className="statusText">
@@ -1265,7 +1453,7 @@ export default function Home() {
                   <div className="statusTitle">
                     Przygotuj sie - zaraz wchodzisz na scene
                   </div>
-                  <div className="statusBig">TERAZ</div>
+                  <div className="statusBig nowGlow">TERAZ</div>
                   <div className="statusText">
                     <span className="mono">{activeEntry?.name}</span> —{" "}
                     <span className="mono">{formatTrackLine(activeEntry)}</span>
@@ -1309,17 +1497,33 @@ export default function Home() {
           )}
         </div>
 
-        <div className="card">
-          <div className="cardTitle">Aktualna kolejka</div>
+        <div className="card reveal" style={{ animationDelay: "260ms" }}>
+          <div className="cardTitle cardTitleRow">
+            <span>
+              <span className="liveDot" /> Aktualna kolejka
+            </span>
+            <span className="countPill" key={order.length}>
+              {order.length}
+            </span>
+          </div>
+          {queueError ? <div className="error">{queueError}</div> : null}
           <div className="queueMini queueMiniScroll" ref={queueListRef}>
-            {order.length === 0 ? (
+            {queueLoading ? (
+              <div className="skeletonList">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <div key={i} className="skeletonRow" />
+                ))}
+              </div>
+            ) : order.length === 0 ? (
               <div className="hint">Na razie pusto.</div>
             ) : (
               displayedQueue.map((x, idx) => (
                 <div
                   key={x.id}
+                  style={{ animationDelay: `${Math.min(idx, 8) * 45}ms` }}
                   className={[
                     "queueRow",
+                    "queueRowEnter",
                     x.status === "now" || x.id === nowId ? "queueRowNow" : "",
                     x.id === activeId ? "queueRowMe" : "",
                   ]
@@ -1351,7 +1555,7 @@ export default function Home() {
         </div>
       </div>
 
-      <footer className="footer">
+      <footer className="footer reveal" style={{ animationDelay: "360ms" }}>
         <span className="footerBrand">LaPose</span>
         <span className="footerDot">•</span>
         <span>Karaoke</span>

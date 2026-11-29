@@ -1,58 +1,39 @@
-import { useEffect, useMemo, useState } from 'react'
-import AuthGate from '../components/AuthGate'
-import {
-  formatStatus,
-  formatTrackLine,
-  getNextAfterNow,
-  getSortedQueue,
-  subscribeNowId,
-  subscribeQueue,
-} from '../lib/queue'
+import { useEffect, useMemo, useState } from "react";
+import AuthGate from "../components/AuthGate";
+import { formatStatus, formatTrackLine } from "../lib/queue";
+import { useQueue } from "../lib/useQueue";
 
 export default function Announcer() {
   return (
     <AuthGate title="Zapowiedzi">
       <AnnouncerInner />
     </AuthGate>
-  )
+  );
 }
-// export default function Announcer() {
-//   return (
-//     <AuthGate cookieName="lapose_dwa" password="posJSdwa" title="Zapowiedzi">
-//       <AnnouncerInner />
-//     </AuthGate>
-//   )
-// }
 
 function AnnouncerInner() {
-  const [queueMap, setQueueMap] = useState({})
-  const [nowId, setNowId] = useState(null)
-  const [time, setTime] = useState(() => new Date())
+  const { active, pending, nowId, nowEntry, error } = useQueue();
+  const [time, setTime] = useState(() => new Date());
 
-  useEffect(() => subscribeQueue(setQueueMap), [])
-  useEffect(() => subscribeNowId(setNowId), [])
   useEffect(() => {
-    const t = setInterval(() => setTime(new Date()), 1000)
-    return () => clearInterval(t)
-  }, [])
+    const t = setInterval(() => setTime(new Date()), 1000);
+    return () => clearInterval(t);
+  }, []);
 
-  const order = useMemo(() => getSortedQueue(queueMap, ['pending', 'now']), [queueMap])
-  const nowEntry = nowId ? queueMap?.[nowId] : null
-  const nextEntry = useMemo(() => getNextAfterNow(queueMap, nowId), [queueMap, nowId])
+  const nextEntry = pending[0] || null;
   const clock = useMemo(
     () =>
-      time.toLocaleTimeString('pl-PL', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
+      time.toLocaleTimeString("pl-PL", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
       }),
-    [time],
-  )
+    [time]
+  );
 
   async function enterFullscreen() {
-    if (typeof document === 'undefined') return
     if (!document.fullscreenElement) {
-      await document.documentElement.requestFullscreen?.()
+      await document.documentElement.requestFullscreen?.();
     }
   }
 
@@ -66,11 +47,12 @@ function AnnouncerInner() {
             Pelny ekran
           </button>
         </div>
+        {error ? <div className="error">{error}</div> : null}
         {nowId && nowEntry ? (
-          <div className="nowCard">
+          <div className="nowCard" key={nowId}>
             <div className="nowTitle">TERAZ</div>
             <div className="nowLine">
-              <span className="mono">{nowEntry.name}</span> —{' '}
+              <span className="mono">{nowEntry.name}</span> —{" "}
               <span className="mono">{formatTrackLine(nowEntry)}</span>
             </div>
           </div>
@@ -82,7 +64,7 @@ function AnnouncerInner() {
           <div className="nextTitle">Nastepny po obecnym</div>
           {nextEntry ? (
             <div className="statusText">
-              <span className="mono">{nextEntry.name}</span> —{' '}
+              <span className="mono">{nextEntry.name}</span> —{" "}
               <span className="mono">{formatTrackLine(nextEntry)}</span>
             </div>
           ) : (
@@ -92,24 +74,21 @@ function AnnouncerInner() {
       </div>
 
       <div className="card">
-        <div className="cardTitle">Kolejka</div>
+        <div className="cardTitle">Kolejka ({active.length})</div>
         <div className="queue">
-          {order.length === 0 ? (
+          {active.length === 0 ? (
             <div className="hint">Na razie pusto.</div>
           ) : (
-            order.map((x, idx) => (
+            active.map((x, idx) => (
               <div
                 key={x.id}
-                className={[
-                  'queueRow',
-                  x.id === nowId || x.status === 'now' ? 'queueRowNow' : '',
-                ]
+                className={["queueRow", x.id === nowId ? "queueRowNow" : ""]
                   .filter(Boolean)
-                  .join(' ')}
+                  .join(" ")}
               >
                 <div className="queueNum">{idx + 1}</div>
                 <div className="queueMain">
-                  <div className="queueName">{x.name || '—'}</div>
+                  <div className="queueName">{x.name || "—"}</div>
                   <div className="queueTrack">{formatTrackLine(x)}</div>
                   <div className="queueMeta">{formatStatus(x.status)}</div>
                 </div>
@@ -119,5 +98,5 @@ function AnnouncerInner() {
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,0 +1,64 @@
+rules_version = '2';
+
+// Reguly bezpieczenstwa dla LaPose Karaoke.
+// Wklej w Firebase Console -> Firestore Database -> Rules
+// albo wdroz: `firebase deploy --only firestore:rules`.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Zalogowany przez Firebase Auth = DJ / zapowiadajacy.
+    function isStaff() {
+      return request.auth != null;
+    }
+
+    function isShortString(v, maxLen) {
+      return v is string && v.size() > 0 && v.size() <= maxLen;
+    }
+
+    function isOptString(v) {
+      return v == null || (v is string && v.size() <= 200);
+    }
+
+    match /queue/{entryId} {
+      // Kolejka jest publiczna (goscie widza swoja pozycje).
+      allow read: if true;
+
+      // Gosc moze dodac tylko poprawne zgloszenie ze statusem "pending".
+      allow create: if isStaff() || (
+        request.resource.data.keys().hasOnly([
+          'clientId', 'name', 'track', 'trackId', 'trackTitle', 'trackArtist',
+          'trackYear', 'trackStyle', 'trackLanguage', 'status', 'order',
+          'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.status == 'pending'
+        && isShortString(request.resource.data.name, 28)
+        && isShortString(request.resource.data.track, 160)
+        && request.resource.data.clientId is string
+        && request.resource.data.clientId.size() <= 64
+        && request.resource.data.order is number
+        && request.resource.data.createdAt == request.time
+        && isOptString(request.resource.data.trackId)
+        && isOptString(request.resource.data.trackTitle)
+        && isOptString(request.resource.data.trackArtist)
+        && isOptString(request.resource.data.trackYear)
+        && isOptString(request.resource.data.trackStyle)
+        && isOptString(request.resource.data.trackLanguage)
+      );
+
+      // Gosc moze jedynie anulowac zgloszenie, ktore jeszcze czeka.
+      allow update: if isStaff() || (
+        resource.data.status == 'pending'
+        && request.resource.data.status == 'cancelled'
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'cancelledAt', 'updatedAt'])
+      );
+
+      allow delete: if isStaff();
+    }
+
+    match /state/{docId} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+  }
+}
